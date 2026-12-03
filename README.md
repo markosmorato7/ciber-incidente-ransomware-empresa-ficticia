@@ -1,7 +1,4 @@
 # Respuesta a incidente de ransomware: caso Atlas Fit
-
-Proyecto práctico de ciberseguridad sobre un caso ficticio: una noche, los tornos de un gimnasio (Atlas Fit, sede de Tetuán) se abren solos, el PC de recepción aparece cifrado por ransomware y los datos de los socios acaban en un servidor externo. El trabajo cubre el ciclo completo: análisis de riesgos, protección, recuperación, forense y bastionado.
-
 > **Caso ficticio con fines formativos.** Nombres, direcciones IP y datos son de ejemplo (rangos reservados para documentación). Calificación obtenida: **10/10**.
 
 ## Qué demuestra este repositorio
@@ -61,6 +58,29 @@ Debe indicar `Good signature`. Si se modifica una sola letra del informe, la ver
 
 - Se ha omitido de este repositorio el volcado de socios cifrado y la imagen de disco de la evidencia. Los hashes de la evidencia constan en `p06/cadena_custodia.txt`.
 - Las contraseñas y claves privadas no forman parte del repositorio.
+
+## El caso
+
+Atlas Fit es un gimnasio de barrio de Madrid con tres sedes y unos 1.800 socios. Un domingo a las 3:40 de la madrugada, la gerente recibe un aviso: los tornos de la sede llevan once minutos abiertos solos y el PC de recepción muestra una nota de rescate que amenaza con publicar la base de datos de socios.
+
+El contexto no ayudaba: un adjunto falso de un proveedor abierto dos veces, una única contraseña para servidor, router y wifi guardada en un fichero del escritorio desde 2019, un servidor sin SAI bajo una tubería, una web de reservas sin HTTPS y un técnico que se fue hace un año sin que nadie le diera de baja.
+
+La gerente pedía tres cosas: **entender qué pasó, volver a funcionar y que no se repita.** Mi sede es la de Tetuán, con crossfit como actividad estrella.
+
+## Las diez peticiones
+
+| # | Qué se pedía | Qué hice | Carpeta |
+|---|---|---|---|
+| 1 | Saber qué es lo más grave | Clasificar los hechos (amenaza o vulnerabilidad, y qué pilar de C-I-D afectan) y calcular el riesgo por activo: los tornos salen críticos (125) | [p01](p01) |
+| 2 | Saber cuánto aguanta cada servicio | RTO y RPO, frecuencia de copia, orden de recuperación, tipo de SAI y medidas activas o pasivas | [p02](p02) |
+| 3 | Mover datos sin que nadie los lea | Cifrado simétrico y asimétrico con GPG, firma del informe y detección de un contrato alterado mediante hashes | [p03](p03) |
+| 4 | Una política de contraseñas que aguante | Filtrado de candidatas (longitud, filtradas, datos personales), tipos de almacenamiento y fuerza de una frase de contraseña | [p04](p04) |
+| 5 | No volver a perder datos | Plan 3-2-1, cálculo de espacio, copia completa con incrementales en tar y restauración verificada con sha256 | [p05](p05) |
+| 6 | Saber quién entró y cómo | Reconstrucción del ataque sobre el registro de autenticación y adquisición forense con cadena de custodia | [p06](p06) |
+| 7 | Comprobar lo que se instala | Verificación de hash y firma de tres instaladores, vulnerabilidades priorizadas por CVSS, DAC/MAC/RBAC y OWASP Top 10 | [p07](p07) |
+| 8 | Una llave por persona y datos robados ilegibles | Usuarios y grupos, ACL, contenedor LUKS2, `/tmp` endurecido y análisis de 2FA | [p08](p08) |
+| 9 | Que desde fuera solo se vea la web, y cifrada | ufw con bloqueo del atacante, Apache con TLS 1.2 y 1.3 y certificado autofirmado, con evidencias de nmap, ss y openssl | [p09](p09) |
+| 10 | Que un incidente no tumbe toda la red | Identificación de ataques de red, flujos permitidos y denegados, VPN IPsec y segmentación por zonas | [p10](p10) |
 
 ## Autor
 
