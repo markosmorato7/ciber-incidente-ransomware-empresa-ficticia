@@ -28,7 +28,7 @@ Proyecto práctico de ciberseguridad sobre un caso ficticio: una noche, los torn
 ├── p01/  Análisis de riesgos: hechos y riesgos por activo
 ├── p02/  Continuidad: BIA, SAI y medidas
 ├── p03/  Cifrado con GPG: integridad y mensaje cifrado para la auditoría
-├── p04/  Selección de medios y candidatas
+├── p04/  Política de contraseñas y tipos de almacenamiento
 ├── p05/  Copias de seguridad: completa + incrementales, hashes y plan 3-2-1
 ├── p06/  Forense: cadena de custodia y análisis del incidente
 ├── p07/  Verificación de instaladores y CVEs
