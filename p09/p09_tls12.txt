@@ -1,0 +1,75 @@
+Connecting to ::1
+Can't use SSL_get_servername
+depth=0 CN=www.atlasfit.local, O=Atlas Fit Tetuan
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=www.atlasfit.local, O=Atlas Fit Tetuan
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=www.atlasfit.local, O=Atlas Fit Tetuan
+   i:CN=www.atlasfit.local, O=Atlas Fit Tetuan
+   a:PKEY: RSA, 3072 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Nov 21 16:15:20 2026 GMT; NotAfter: Nov 21 16:15:20 2027 GMT
+-----BEGIN CERTIFICATE-----
+MIIEUTCCArmgAwIBAgIUaDHqcrlFWjdE+btuKjXOSxlv1WYwDQYJKoZIhvcNAQEL
+BQAwODEbMBkGA1UEAwwSd3d3LmF0bGFzZml0LmxvY2FsMRkwFwYDVQQKDBBBdGxh
+cyBGaXQgVGV0dWFuMB4XDTI2MTEyMTE2MTUyMFoXDTI3MTEyMTE2MTUyMFowODEb
+MBkGA1UEAwwSd3d3LmF0bGFzZml0LmxvY2FsMRkwFwYDVQQKDBBBdGxhcyBGaXQg
+VGV0dWFuMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyrQM047vxHOz
+tUevDM2zA5EYo4ALIe5ZZv+eGZkwRHLfpbs7cgqx1DxKfFvoFugfQPEb7NR+hXti
+gcflglf5ktj8lvtXkB+DcATY+prn8MrQ43Ag7d63CYtMCUyWkeUUcp8onkau2Ci7
+ob/QA6rvA2NB8NDfjskdjW0oETU3jvyOpCNAZ+XqahWmvfH74JvIfWnFZdolPyAG
+lyYFmsA4DhyHDLnweUUz6y42X1jcsbeDzONayO1E+38UlMlyn7x808sfUNBUc4l+
+7yh7ebfNEcDyzbHG0wlLysP1Y69EaotrNwMonjMAtPly9eCmwykWalAvsh/rbYlM
+uM2I2pUQGrxDmx+3+cSuHmMyQSfUY0kg9wQQyQM19kZApQ+vR18gxhogaqejANZ4
+xfyTi/D3VoPJ/t//yyTYhyyar5gNfpLCgtre7x5mczWr/0ryoHumJWBirqZ1+cWc
+Oh+lelLGcr+l0XHQfWpGmalECSi2kRAuEnvRqd5S1Hv/IhXdaWpTAgMBAAGjUzBR
+MB0GA1UdDgQWBBSbXJRhoY5Kyw+gVKisEr8ECgb45DAfBgNVHSMEGDAWgBSbXJRh
+oY5Kyw+gVKisEr8ECgb45DAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUA
+A4IBgQBIV0TYGzefbj1S02As0EUTZueZnXaGkuN62z65qgDuEHkhuhGJ34xawbJT
+PyrbD/tCBqCC24OhaMClpMhNjgeqUOFihv07tioRSMuPWFW5J9BIAVHvgk8XeDFh
+JgEf/wRIFHn4mGhk8VgwruomGTdAuIxAFQ2EcCwf0f/B+LhyNdSzA6RrztPet/hR
+v5p3zC7ZQ1/s09InR5qI8J89NvTwkupS1ml2GKVy9ZY/5J+eS0/yDKIlXBccQwi1
+Gm++EPBeTiHB3t5OAzx8HL7PaqI89YlP/0GmgGSZj/h431WgrZmQZ9qbDTQZO8Mw
+FkfovC6dbTRcqYxsIuU9TZfYomtGG4T9OcOvWkLIR9d5rW+B5qaKj85q8nMFGg87
+ngHYuO0cp9LLsjvNErdTOWEj/2E+cTd3vfODhBAERN/zfrYreL33VrwSwBnwe8NC
+X8nh7CuVG/yl5r0dXjZYx9UG/y5hNZ+AqEuvHVgDsIkR+EEBh1a+W6XPSfSpiUyR
+dSH0hlk=
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=CN=www.atlasfit.local, O=Atlas Fit Tetuan
+issuer=CN=www.atlasfit.local, O=Atlas Fit Tetuan
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1715 bytes and written 284 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384
+Protocol: TLSv1.2
+Server public key is 3072 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-RSA-AES256-GCM-SHA384
+    Session-ID: 57B8356E07FE3D835DFB0F7C462E7C6F4D7E93B50F737FF8B07CC3A5CBC0C790
+    Session-ID-ctx: 
+    Master-Key: 2B46B0266CF21EF0E5E78BB5D769631616B1F3181F3790CE28F4F8EBFECFCA27665DD38AE670E2B1A1597CFD9CE5FA63
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1795277878
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self-signed certificate)
+    Extended master secret: yes
+---
+DONE

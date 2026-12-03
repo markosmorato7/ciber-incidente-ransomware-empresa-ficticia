@@ -1,0 +1,5 @@
+contabilidad:x:1005:marta,ana
+uid=1001(marta) gid=1001(marta) groups=1001(marta),1005(contabilidad)
+uid=1002(ana) gid=1002(ana) groups=1002(ana),1005(contabilidad)
+uid=1003(dani) gid=1003(dani) groups=1003(dani)
+uid=1004(luis) gid=1004(luis) groups=1004(luis)

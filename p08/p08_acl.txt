@@ -1,0 +1,29 @@
+# file: srv/atlas/contabilidad
+# owner: root
+# group: contabilidad
+# flags: -s-
+user::rwx
+user:luis:--x
+group::rwx
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:other::---
+
+# file: srv/atlas/contabilidad/nominas_ATLAS-GAR.txt
+# owner: ana
+# group: contabilidad
+user::rw-
+group::rw-
+other::---
+
+# file: srv/atlas/contabilidad/informe_ATLAS-GAR.txt
+# owner: ana
+# group: contabilidad
+user::rw-
+user:luis:r--
+group::rw-
+mask::rw-
+other::---
+

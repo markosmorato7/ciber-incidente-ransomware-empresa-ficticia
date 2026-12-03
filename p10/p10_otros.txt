@@ -1,0 +1,3 @@
+vpn_protocolo=ESP
+modo_vpn=tunel
+bd_hacia_internet=no

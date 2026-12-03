@@ -1,0 +1,13 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+Anywhere                   DENY IN     203.0.113.45              
+22/tcp                     ALLOW IN    Anywhere                  
+7007/tcp                   ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+7007/tcp (v6)              ALLOW IN    Anywhere (v6)             
+

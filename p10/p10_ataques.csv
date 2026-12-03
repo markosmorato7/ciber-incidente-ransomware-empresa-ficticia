@@ -1,0 +1,5 @@
+incidente;ataque;capa
+A;SYN_FLOOD;transporte
+B;ARP_POISONING;enlace
+C;SNIFFING;aplicacion
+D;IP_SPOOFING;red
