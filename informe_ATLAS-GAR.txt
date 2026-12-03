@@ -1,0 +1,119 @@
+INFORME ATLAS-GAR - Atlas Fit (Tetuan) - crossfit - Markos García Morato
+== PETICION 1 ==
+1. Alcance
+Este análisis es de la sede de Tetuán de Atlas Fit. Me baso en los ocho hechos de esta semana y en los seis activos de la sede.
+
+2. Activos
+Los activos son los tornos (valor 5), la base de datos de socios (5), la web de reservas (4), el PC de recepción (3), el portátil de la gerente (3) y las cámaras (2). Los tornos y la base de datos son los más importantes porque, si fallan, no se puede entrar al gimnasio o se pierden los datos de los socios.
+
+3. Amenazas y vulnerabilidades
+Amenazas (lo que nos ataca): el robo y chantaje con la base de datos, la saturación de la web de reservas, el cambio de la configuración de los tornos y el ransomware en recepción.
+Vulnerabilidades (nuestros fallos): la contraseña compartida y apuntada en claves.txt, el servidor sin SAI, los instaladores sin comprobar y la web por HTTP.
+
+4. Nivel de riesgo
+El activo con más riesgo son los tornos, con 125 puntos (CRITICO), porque tienen el valor, la amenaza y la vulnerabilidad al máximo. Después van la base de datos (80, ALTO), el PC de recepción (75, ALTO), la web de reservas (48, MEDIO), el portátil (24, MEDIO) y las cámaras (18, BAJO).
+
+5. Medidas que propongo primero
+Primero, comprobar el hash y la firma de los instaladores de los tornos y separar su red, porque los tornos son lo más grave (125, CRITICO) y un instalador falso podría volver a abrirlos.
+Segundo, quitar la contraseña compartida y dar una contraseña a cada persona, porque con la de claves.txt se entra al servidor, al router y a la wifi, y afecta a la base de datos y al PC de recepción (riesgo ALTO).
+Tercero, hacer copias de seguridad, con una desconectada y fuera de la sede, para recuperar los datos sin pagar si un ransomware vuelve a cifrar el PC de recepción o la base de datos.
+Después, poner HTTPS en la web de reservas y un SAI al servidor, que son riesgo MEDIO.
+
+== PETICION 2 ==
+Elegí un SAI online para el servidor porque la web de reservas solo puede estar caída 2 horas y hoy se apaga de golpe con cada corte de luz.
+El SAI online alimenta siempre el equipo desde la batería, así que el servidor nunca nota el corte ni los picos de tensión.
+Cuesta más que los otros tipos, pero el servidor guarda la base de datos de socios y está en una trastienda con humedad, así que es el equipo que más lo necesita.
+
+== PETICION 3 ==
+Marta, estas son las tres cosas que he protegido con cifrado.
+1. Cifrar el volcado de socios (una sola llave compartida).
+Se usa una frase secreta, hecha con mi código y mi actividad. La misma frase cierra y abre el fichero. Quien reciba el volcado cifrado necesita conocer esa frase, y hay que dársela por otro camino (una llamada, no en el mismo correo). Si se pierde, nadie puede abrir el fichero.
+
+2. Cifrar el mensaje para la auditoría (dos llaves: pública y privada).
+La auditoría reparte su llave pública, que es como un candado abierto: cualquiera puede cerrarlo, pero solo se abre con su llave privada. Yo cierro el mensaje con su pública, y solo la auditoría, que guarda su privada, puede leerlo. Yo no puedo volver a abrirlo. Para esto yo solo necesito su llave pública, y ellos su privada.
+
+3. Firmar el informe (dos llaves, al revés).
+Firmo con mi llave privada, que solo tengo yo, y cualquiera lo comprueba con mi llave pública, que va en la entrega. La firma demuestra que el informe es mío y que nadie ha cambiado ni una letra desde que lo firmé.
+
+En resumen: el volcado necesita una frase que conozcan quien cifra y quien descifra, la auditoría necesita su llave privada para abrir su mensaje, y quien quiera validar mi informe necesita mi llave pública, mientras que solo yo necesito mi privada.
+
+
+== PETICION 4 ==
+Esta petición no pide texto en el informe. Los resultados están en p04/p04_candidatas.csv, p04/p04_medios.csv y p04/p04_respuestas.txt.
+
+== PETICION 5 ==
+Un ransomware como el del PC de recepción cifra todo lo que encuentra conectado a la red: los datos del servidor y también el NAS de la sede, porque está enchufado y visible. Por eso las dos primeras copias de mi plan (los datos vivos y el NAS con incrementales diarios) se podrían perder en el mismo ataque.
+La que nos salva es la tercera: una copia completa semanal en un disco externo que está desconectado y guardado fuera de la sede. Si el disco no está enchufado a nada, el ransomware no puede verlo ni cifrarlo, y al estar fuera de Tetuán tampoco le afectan un incendio, una inundación en la trastienda o un robo. Solo se conecta el tiempo de hacer la copia y después se desconecta.
+En el peor caso, volvería a la copia completa de la semana y perdería los cambios de esos días. El plan cumple la regla 3-2-1: tres copias (datos vivos, NAS y disco externo), en dos soportes distintos y una fuera de la sede.
+
+
+== PETICION 6 ==
+1. Un atacante, desde la dirección 203.0.113.45, estuvo probando contraseñas contra el servidor de Tetuán hasta acertar con la de Gery, el técnico que se fue a Valencia: 212 intentos fallidos antes de conseguirlo.
+2. Entró a las 03:02:18 de la madrugada del 25 de octubre, usando la cuenta de Gery, que nadie había dado de baja.
+3. A las 03:04:51 creó un usuario nuevo, soporte2, y le dio permisos de administrador: es una puerta trasera para volver aunque cambiáramos la contraseña de Gery.
+4. A las 03:07:30 empaquetó la copia de la base de datos de socios en un único fichero, socios_tetuan_1025.tgz.
+5. A las 03:09:12 saltó desde el servidor al NAS de la red interna (192.168.1.60), buscando más información.
+6. A las 03:11:40 envió el paquete a un servidor externo (198.51.100.23): los datos de los socios salieron de Atlas Fit.
+7. En el disco del PC de recepción aparece la nota de rescate, con el identificador de víctima AF-TET-261276.
+8. Hemos guardado el disco como prueba (una copia idéntica, con el mismo sha256) y lo urgente es dar de baja a gery y a soporte2, bloquear la dirección del atacante y cambiar todas las contraseñas.
+
+== PETICION 7 ==
+1. El hash solo demuestra que el instalador coincide con el fichero de sumas que lo acompaña, pero no demuestra que ese fichero de sumas sea del proveedor.
+2. En el conjunto del correo, quien lo manipuló pudo cambiar el instalador y recalcular el fichero de sumas, así que la comprobación del hash sale OK aunque el instalador no sea el real.
+3. Lo que delata el engaño es la firma: solo puede firmar quien tiene la clave privada de Sistemas Torno Atlas (comprobé su huella 543A92E9...BC45 antes de fiarme de ella), y al tocar el fichero de sumas la firma salió MALA.
+4. Por eso un instalador solo es de fiar si pasan las dos comprobaciones, hash OK y firma BUENA: solo cumple las dos el de la web oficial, y el del USB falla ya el hash.
+
+== PETICION 8 ==
+Piensa en un archivador cerrado dentro de un despacho: para llegar al informe de contabilidad, Luis tiene que poder cruzar la puerta del despacho (la carpeta) y además poder abrir el cajón concreto (el fichero). Con uno solo de los dos permisos no llega.
+
+Si solo le damos permiso sobre el informe, no puede ni entrar en la carpeta /srv/atlas/contabilidad, así que nunca llegaría a él. Por eso le dimos permiso de atravesar la carpeta (x), pero no de leer su contenido (r): Luis puede ir directamente a informe_ATLAS-GAR.txt porque conoce su nombre, pero no puede listar la carpeta y por tanto no ve que existen las nóminas. A las nóminas no le dimos nada, y las abre solo el grupo contabilidad (Marta y Ana).
+
+
+== PETICION 9 ==
+El cortafuegos (ufw) lee las reglas en orden y aplica la primera que coincide con el paquete; las siguientes ya no se miran. En mi servidor de Tetuán la regla 1 bloquea la dirección 203.0.113.45 (la que usó el atacante), la regla 2 permite SSH (puerto 22) y la regla 3 permite mi puerto 7007 (la web cifrada).
+
+Si la regla de bloqueo estuviera después de la que abre el puerto 7007, los paquetes del atacante dirigidos a ese puerto coincidirían antes con "permitir" y pasarían: el bloqueo estaría en la lista, pero nunca llegaría a aplicarse a esa conexión. Lo mismo pasaría con el puerto 22, que es justo por donde entró usando la cuenta de Gery.
+
+Por eso la regla de bloqueo va la primera: con ella delante, cualquier paquete de esa dirección se descarta antes de que una regla de "permitir" pueda dejarlo pasar, tenga yo el resto de reglas como las tenga. Lo comprobé con ufw status numbered, y el escaneo de nmap desde fuera muestra solo el 22 y el 7007 abiertos.
+
+== PETICION 10 ==
+A) Cómo organizaría la red de la sede de Tetuán
+
+La idea es dividir la red en zonas separadas y que entre zonas no se pueda hablar nada salvo lo que haga falta. Así, si algo falla en una zona, no arrastra a las otras.
+
+1. Wifi de socios: solo da salida a Internet y acceso a la web de reservas (puerto 443). No puede ver al personal, ni los tornos y cámaras, ni la base de datos, porque los móviles de los socios no son de confianza.
+2. Red del personal (recepción y portátil de la gerente): puede usar la web de reservas (443) y salir a Internet, pero no hablar directamente con la base de datos; trabajan a través de la aplicación web. Desde Internet no se puede entrar a esta red.
+3. Datáfono: va en su propia zona y solo sale a Internet por el 443 hacia su banco. No habla con la red del personal, así que un fallo en recepción no toca los pagos.
+4. Tornos y cámaras: solo pueden hablar con el servidor web por el 443, para comprobar si un socio puede entrar. No tienen salida a Internet y los socios no pueden llegar a ellos. Son lo más delicado: en nuestro análisis los tornos salieron con el riesgo más alto, 125.
+5. Servidor web: recibe Internet por el 443 y es lo único que puede hablar con la base de datos.
+6. Base de datos de socios: en la zona más interna. Solo acepta al servidor web (3306) y no puede hablar con Internet: si la robaran, no tendría camino para sacar los datos.
+
+Entre las tres sedes, la unión por Internet se haría con una VPN IPsec con ESP en modo túnel, que cifra y autentica todo el tráfico entre sedes.
+
+En el ataque de esta madrugada el atacante saltó desde el servidor al NAS interno sin ningún obstáculo; con esta división no habría podido.
+
+B) Carta para todo el personal de Atlas Fit
+
+Asunto: Lo que pasó el domingo y lo que cambia desde mañana
+
+Hola a todos:
+
+En la madrugada del domingo alguien entró en el servidor de la sede de Tetuán, copió los datos de los socios y dejó un mensaje pidiendo dinero. Los tornos se abrieron solos y la web dejó de funcionar unas horas. Ya está todo en marcha otra vez y Marta ha decidido no pagar.
+
+Lo importante: esto no fue culpa de nadie. Los atacantes aprovecharon varias cosas a la vez: una contraseña compartida y apuntada en un fichero, una cuenta de un antiguo técnico que nadie había dado de baja, una web sin cifrar y un correo falso que se parecía mucho a uno de nuestro proveedor. Cualquiera de nosotros podría haberlo abierto. Lo que falló fue el sistema, y es el sistema lo que estamos cambiando.
+
+Qué ha cambiado:
+- Cada persona tiene su propia cuenta y su propia contraseña. Ya no hay una contraseña compartida.
+- La cuenta del técnico anterior se da de baja, y se dará de baja la de cualquiera que deje de trabajar con nosotros.
+- La web de reservas va cifrada (el candado) y el servidor tiene un cortafuegos que bloquea la dirección del atacante.
+- Hay copias de seguridad fuera de línea, para poder recuperar los datos sin pagar a nadie.
+
+Qué tienes que hacer distinto desde mañana:
+1. Usa una contraseña larga (una frase de cuatro palabras al azar vale) y no la apuntes en el escritorio. Es solo tuya y no se comparte.
+2. Antes de abrir un adjunto, mira la extensión. Una factura no es un .exe. Si dudas, no lo abras y pregunta a Marta: preguntar nunca es un error.
+3. Si abres algo raro o el ordenador hace cosas extrañas, avisa enseguida y sin miedo. Cuanto antes lo sepamos, menos daño hace.
+4. Si un torno no cierra o una pantalla cambia sola, cuéntaselo a Marta aunque creas que no es importante.
+
+Gracias a quien avisó en plena madrugada y a todos por la paciencia. Si vuelve a pasar, lo sabremos antes, perderemos menos y volveremos más deprisa.
+
+Marta Quintero y el equipo de ciberseguridad
