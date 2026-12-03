@@ -1,0 +1,7 @@
+codigo_personal=ATLAS-GAR
+sha256_original=d4dbca2afd00e28487ae9814f4a97cc79061fb73bce257b37bac4d174612edc0
+sha256_copia=d4dbca2afd00e28487ae9814f4a97cc79061fb73bce257b37bac4d174612edc0
+
+2026-11-21 16:00 | Markos García Morato (ATLAS-GAR) | Recibe disco_recepcion.img (524288 bytes) en la maquina virtual y lo marca de solo lectura
+2026-11-21 16:03 | Markos García Morato (ATLAS-GAR) | Calcula el sha256 del original y lo copia bit a bit con dd a evidencia_copia.img
+2026-11-21 16:04 | Markos García Morato (ATLAS-GAR) | Calcula el sha256 de la copia y comprueba con cmp que es identica al original

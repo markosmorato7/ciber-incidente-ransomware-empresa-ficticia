@@ -1,0 +1,6 @@
+completa_diaria_gb=420
+completa_mas_incremental_gb=78
+completa_mas_diferencial_gb=123
+piezas_jueves_completa_diaria=1
+piezas_jueves_incremental=5
+piezas_jueves_diferencial=2

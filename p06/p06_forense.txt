@@ -1,0 +1,12 @@
+ip_atacante=203.0.113.45
+usuario_comprometido=gery
+intentos_fallidos_previos=212
+hora_infiltracion=03:02:18
+hora_instalacion=03:04:51
+hora_ejecucion=03:07:30
+hora_propagacion=03:09:12
+hora_exfiltracion=03:11:40
+usuario_persistencia=soporte2
+fichero_robado=socios_tetuan_1025.tgz
+ip_destino_exfiltracion=198.51.100.23
+id_victima=AF-TET-261276

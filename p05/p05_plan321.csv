@@ -1,0 +1,4 @@
+copia;tipo;soporte;ubicacion;desconectada;frecuencia
+1;original;disco_servidor;sede;no;continua
+2;incremental;NAS;sede;no;diaria
+3;completa;disco_externo;fuera_sede;si;semanal

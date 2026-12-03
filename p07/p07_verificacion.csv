@@ -1,0 +1,4 @@
+conjunto;hash;firma;veredicto
+a_web_oficial;OK;BUENA;AUTENTICO
+b_adjunto_correo;OK;MALA;NO_AUTENTICO
+c_usb_tecnico;FAILED;BUENA;NO_AUTENTICO
