@@ -1,0 +1,7 @@
+alterado=contrato_mantenimiento.txt
+contrato_tornos.txt: OK
+contrato_mantenimiento.txt: FAILED
+contrato_limpieza.txt: OK
+acuerdo_proveedor_fitequip.txt: OK
+poliza_seguro.txt: OK
+sha256sum: WARNING: 1 computed checksum did NOT match

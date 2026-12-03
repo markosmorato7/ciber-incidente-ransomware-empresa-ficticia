@@ -1,0 +1,7 @@
+activo;riesgo;nivel;orden
+Sistema de tornos;125;CRITICO;1
+Base de datos de socios;80;ALTO;2
+PC de recepción;75;ALTO;3
+Web de reservas;48;MEDIO;4
+Portátil de la gerente;24;MEDIO;5
+Cámaras de la sala;18;BAJO;6

@@ -1,0 +1,7 @@
+servicio;rto_h;rpo_h;frecuencia_copia_h;orden_recuperacion
+Torno de acceso;0.5;0.5;0.5;1
+Web de reservas;2;0.5;0.5;2
+Base de datos de socios;4;2;2;3
+Wifi de socios;8;1;1;4
+Cámaras de la sala;24;10;8;5
+Contabilidad;30;12;12;6

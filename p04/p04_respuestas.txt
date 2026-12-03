@@ -1,0 +1,6 @@
+bits_por_palabra=12.92
+bits_5_palabras=64.62
+bits_objetivo=47
+palabras_minimas=4
+raid_es_copia=no
+sincronizar_es_copia=no
