@@ -1,0 +1,16 @@
+# Datos personales de socios (aunque estén cifrados)
+p03/volcado_socios.csv.gpg
+
+# Imagen de disco de la evidencia (los hashes constan en p06/cadena_custodia.txt)
+p06/evidencia_copia.img
+
+# Claves privadas y secretos: nunca al repositorio
+*.key
+*_priv.asc
+*.secret.asc
+private-keys-v1.d/
+
+# Basura habitual
+*.swp
+*~
+.DS_Store
